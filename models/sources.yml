@@ -28,7 +28,8 @@ sources:
                   arguments:
                     to: "source('sales_raw', 'raw_customers')"
                     field: customer_id
-                  # TODO B1: add config with severity: warn.
+                  config:
+                    severity: warn
 
           - name: order_date
             data_tests:
@@ -43,6 +44,7 @@ sources:
           - name: order_amount
             data_tests:
               - not_null
-              # TODO B2: add non_negative with config:
-              #   where: "status = 'COMPLETE'"
-              #   severity: warn
+              - non_negative:
+                  config:
+                    where: "status = 'COMPLETE'"
+                    severity: warn
