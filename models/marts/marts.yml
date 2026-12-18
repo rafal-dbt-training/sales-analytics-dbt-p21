@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fct_order
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: "ref('dim_customer')"
+                field: customer_id
+
+      - name: order_amount
+        data_tests:
+          - non_negative
+
+  - name: mart_revenue_by_region
+    columns:
+      - name: region
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_revenue
+        data_tests:
+          - non_negative
