@@ -5,10 +5,12 @@ config-version: 2
 profile: sales_analytics
 
 model-paths: ["models"]
+docs-paths: ["docs"]
 
 models:
   sales_analytics:
     staging:
       +materialized: view
+
     marts:
       +materialized: table

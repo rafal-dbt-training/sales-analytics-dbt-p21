@@ -1,0 +1,18 @@
+# Sales Analytics — Collaboration Review Guide
+
+## Branch and Review Rules
+
+- Use `feature/<short-description>` for project changes.
+- Changes reach main through a pull request and a review of its diff. In this course the author reviews their own pull request; a team can also require the approval of a second person.
+- Do not commit secrets, private keys or generated dbt artifacts.
+- A Git merge does not execute dbt or deploy production objects.
+
+## Focused dbt Review
+
+1. Verify that fct_order preserves the valid-order rule and region column.
+2. Verify that assert_sales_region_kpis checks the published regional mart.
+3. Confirm that existing tests and expected RAW warnings are retained.
+
+## One Risk Worth Reviewing
+
+A change to the customer join in fct_order could incorrectly include order 1006; review the join and the valid-order ID assertion.
