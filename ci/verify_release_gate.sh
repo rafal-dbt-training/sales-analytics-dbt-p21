@@ -17,8 +17,7 @@ case "$target" in
     ;;
 esac
 
-# M7 TODO: append assert_sales_published_mart on this line.
-GATE_TESTS=(assert_sales_valid_order_ids assert_sales_totals assert_sales_region_kpis)
+GATE_TESTS=(assert_sales_valid_order_ids assert_sales_totals assert_sales_region_kpis assert_sales_published_mart)
 
 # Automatic checks below. Only edit GATE_TESTS above.
 # A monthly model and its assertion must ship together. Check the actual
