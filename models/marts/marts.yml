@@ -68,3 +68,34 @@ models:
           represented as NUMBER(18,2).
         data_tests:
           - non_negative
+
+  - name: mart_monthly_revenue_by_region
+    description: >
+      Valid-order revenue by calendar month and reporting region.
+      Grain: one row per (order_month, region).
+      The upstream fct_order applies the COMPLETE,
+      non-negative amount and existing-customer rules.
+      This table aggregates only from fct_order.
+    columns:
+      - name: order_month
+        description: >
+          First calendar day of the order month.
+          Derived with DATE_TRUNC('MONTH', order_date)::DATE.
+        data_tests:
+          - not_null
+      - name: region
+        description: >
+          Normalized reporting region inherited from fct_order.
+        data_tests:
+          - not_null
+      - name: order_count
+        description: Number of valid orders in the month and region.
+        data_tests:
+          - not_null
+      - name: total_revenue
+        description: >
+          Sum of valid-order amounts in the month and region,
+          cast to NUMBER(18,2).
+        data_tests:
+          - not_null
+          - non_negative
